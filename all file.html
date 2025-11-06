@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unique Name Generator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      opacity: 0.8;
+    }
+
+    select, button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    select {
+      background: #fff;
+      color: #333;
+    }
+
+    button {
+      background: #ff7b00;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffa733;
+    }
+
+    #output {
+      margin-top: 25px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ffde59;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ Unique Name Generator</h1>
+  <p>Choose a category and generate a unique name</p>
+
+  <select id="category">
+    <option value="tech">Tech</option>
+    <option value="fantasy">Fantasy</option>
+    <option value="brand">Brand</option>
+    <option value="anime">Anime</option>
+    <option value="game">Game</option>
+  </select>
+
+  <button onclick="generateName()">Generate Name</button>
+
+  <div id="output"></div>
+
+  <footer>Created by Sandeep S</footer>
+
+  <script>
+    const nameData = {
+      tech: {
+        prefixes: ["Cyber", "Neo", "Info", "Data", "Cloud", "Quantum", "Code", "Pixel"],
+        suffixes: ["verse", "hub", "core", "sync", "byte", "flow", "gen", "sphere"]
+      },
+      fantasy: {
+        prefixes: ["Aero", "Drago", "Myth", "Eld", "Shadow", "Luna", "Storm", "Zephyr"],
+        suffixes: ["wing", "bane", "light", "thorn", "song", "heart", "blade", "crest"]
+      },
+      brand: {
+        prefixes: ["Lux", "Vita", "Nova", "Pure", "Astra", "Zen", "Glow", "Echo"],
+        suffixes: ["line", "rise", "ify", "x", "os", "ora", "er", "on"]
+      },
+      anime: {
+        prefixes: ["Kuro", "Hoshi", "Aki", "Sora", "Rin", "Yuki", "Tatsu", "Mika"],
+        suffixes: ["zawa", "tora", "suke", "hiro", "shi", "to", "mi", "ya"]
+      },
+      game: {
+        prefixes: ["Dark", "Iron", "Ghost", "Blood", "Rogue", "Phantom", "Nova", "Arc"],
+        suffixes: ["slayer", "hunter", "blade", "storm", "rift", "forge", "strike", "spawn"]
+      }
+    };
+
+    function generateName() {
+      const category = document.getElementById('category').value;
+      const data = nameData[category];
+      const prefix = data.prefixes[Math.floor(Math.random() * data.prefixes.length)];
+      const suffix = data.suffixes[Math.floor(Math.random() * data.suffixes.length)];
+      const number = Math.floor(Math.random() * 900 + 100); // adds 3-digit number for uniqueness
+      const name = prefix + suffix + number;
+      document.getElementById('output').innerText = `💡 ${name}`;
+    }
+  </script>
+
+</body>
+</html>
